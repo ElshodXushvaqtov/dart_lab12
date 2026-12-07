@@ -34,7 +34,7 @@ We don't know how many pages there are, so we can't show something like "page 2 
 
 **1. latitude comes as "-69.8246". What happens with `as double`?**
 
-It crashes with a TypeError, because the value is a String and not a double. The right way is `double.parse(value.toString())`. With toString() it also works if one day the API sends a real number.
+It crashes with a TypeError, because the value is a String and not a double (in my fixture it's `"87.3217"`, also a string). The right way is `double.parse(value.toString())`. With toString() it also works if one day the API sends a real number.
 
 **2. Why ignore the keys we don't need, like login.password?**
 
