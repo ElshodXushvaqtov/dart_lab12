@@ -5,6 +5,7 @@ import '../cubit/people_cubit.dart';
 import '../models/person.dart';
 import '../widgets/person_tile.dart';
 import 'details_screen.dart';
+import 'settings_screen.dart';
 
 class PeopleScreen extends StatelessWidget {
   const PeopleScreen({super.key});
@@ -12,7 +13,18 @@ class PeopleScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('People')),
+      appBar: AppBar(
+        title: const Text('People'),
+        actions: [
+          IconButton(
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            ),
+          ),
+        ],
+      ),
       body: BlocBuilder<PeopleCubit, PeopleState>(
         builder: (context, state) => switch (state) {
           PeopleLoading() => const Center(child: CircularProgressIndicator()),
