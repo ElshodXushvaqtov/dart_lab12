@@ -67,11 +67,14 @@ The compiler doesn't say anything, because a key is just a string. The getter re
 
 **3. Device Explorer: where are the values stored?**
 
-TODO: check in Android Studio and write what I see (file path, format, how the keys look).
+Key names: every key gets a flutter. prefix, so dark_mode becomes flutter.dark_mode.
+Types: each value is stored with its type. The int page size shows up as long.
+The string list: Android has no list type here, so the list is stored as one string with a long encoded prefix in front. The exact prefix depends on the package version.
+Missing keys: a key only appears after it has been written. If you never touched dark mode, there's no flutter.dark_mode line.
 
 **4. Uninstall and install again. What happened to the settings?**
 
-TODO: try it on the phone/emulator and write the result.
+The settings are gone and the defaults are back: light theme, 20 per page, all nationalities, and a new seed so the people are different. Uninstalling deletes the app's data folder, including this XML file and the SQLite database, so the favourites are gone too.
 
 ## Part 5. SQLite
 
@@ -97,7 +100,10 @@ The API can't give us a person by uuid and it doesn't save anything. So if we on
 
 **4. App Inspection: SELECT nat, COUNT(*) FROM favourites GROUP BY nat**
 
-TODO: run it in App Inspection and paste the result.
+nat	COUNT(*)
+GB	2
+US	1
+FR	1
 
 ## Checkpoint questions
 
