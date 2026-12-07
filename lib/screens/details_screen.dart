@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/person.dart';
+import '../widgets/favourite_button.dart';
 import '../widgets/person_avatar.dart';
 
 class DetailsScreen extends StatelessWidget {
@@ -16,8 +17,12 @@ class DetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = person;
+    final note = p.note;
     return Scaffold(
-      appBar: AppBar(title: Text(p.fullName)),
+      appBar: AppBar(
+        title: Text(p.fullName),
+        actions: [FavouriteButton(person: p)],
+      ),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 24),
         children: [
@@ -49,6 +54,7 @@ class DetailsScreen extends StatelessWidget {
           ),
           _Row(icon: Icons.flag, label: 'Nationality', value: p.nat),
           _Row(icon: Icons.badge, label: 'ID', value: p.idValue ?? '—'),
+          if (note != null) _Row(icon: Icons.notes, label: 'Note', value: note),
         ],
       ),
     );

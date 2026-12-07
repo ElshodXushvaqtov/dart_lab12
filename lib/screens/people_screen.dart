@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../cubit/favourites_cubit.dart';
 import '../cubit/people_cubit.dart';
 import '../models/person.dart';
 import '../widgets/person_tile.dart';
 import 'details_screen.dart';
+import 'favourites_screen.dart';
 import 'settings_screen.dart';
 
 class PeopleScreen extends StatelessWidget {
@@ -16,6 +18,18 @@ class PeopleScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('People'),
         actions: [
+          IconButton(
+            tooltip: 'Favourites',
+            icon: const Icon(Icons.star),
+            onPressed: () {
+              context.read<FavouritesCubit>().search('');
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const FavouritesScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Settings',
             icon: const Icon(Icons.settings),
